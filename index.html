@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>hi/lo · slow coffee, chennai</title>
+<meta name="description" content="HI/LO — slow coffee served plainly. A small room with a long counter in Besant Nagar, Chennai. Opening soon, everyday 9am — 9pm." />
+<meta property="og:title" content="hi/lo · slow coffee, chennai" />
+<meta property="og:description" content="A small room with a long counter in Besant Nagar. Opening soon." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hilo.cafe" />
+<meta name="theme-color" content="#8C9D87" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238C9D87'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-size='22' font-weight='400' fill='%23F1ECE0' letter-spacing='-1'%3EHI%2FLO%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sage: #8C9D87;
+    --sage-deep: #5F6E5A;
+    --sage-soft: #B5C0AF;
+    --cream: #F1ECE0;
+    --cream-deep: #E5DECF;
+    --paper: #FAF7F0;
+    --ink: #1F1F1D;
+    --ink-60: #5A5A57;
+    --ink-40: #8A8A85;
+    --kraft: #C4A87C;
+    --pad-x: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Archivo', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--sage); color: var(--cream); }
+
+  .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+  .tag {
+    font-family: 'Archivo', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+  }
+  .wordmark {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: inline-block;
+  }
+  .wordmark .slash { font-weight: 300; opacity: 0.55; margin: 0 -0.02em; }
+
+  /* ── NAV ────────────────────────────────────────────────── */
+  nav.nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--pad-x);
+    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cream-deep);
+  }
+  nav.nav .wordmark { font-size: 24px; }
+  nav.nav .links { display: flex; gap: 32px; }
+  nav.nav .links a {
+    font-size: 13px; color: var(--ink-60);
+    transition: color .2s;
+    position: relative;
+  }
+  nav.nav .links a:hover { color: var(--ink); }
+  nav.nav .order {
+    font-family: 'Archivo', sans-serif; font-size: 13px; font-weight: 500;
+    background: var(--ink); color: var(--cream);
+    padding: 10px 18px; border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  nav.nav .order:hover { background: var(--sage-deep); transform: translateY(-1px); }
+  .menu-toggle { display: none; background: none; border: none; padding: 6px; cursor: pointer; }
+  .menu-toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink); margin: 5px 0; transition: transform .25s; }
+
+  /* ── HERO ───────────────────────────────────────────────── */
+  .hero {
+    padding: clamp(60px, 9vw, 120px) var(--pad-x) clamp(40px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(24px, 4vw, 72px);
+    align-items: end;
+    position: relative;
+  }
+  .hero-image {
+    grid-row: 1 / span 2; grid-column: 2;
+    aspect-ratio: 4/5;
+    background: var(--cream-deep) center/cover no-repeat;
+    background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80');
+    position: relative;
+    align-self: stretch;
+  }
+  .hero-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(31,31,29,0.25) 100%);
+  }
+  .hero-image .caption {
+    position: absolute; bottom: 16px; left: 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--cream); letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(31,31,29,0.5); padding: 6px 10px; backdrop-filter: blur(6px);
+  }
+  .hero h1 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(56px, 10vw, 156px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    margin: 0;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 400; color: var(--sage-deep);
+  }
+  .hero .meta {
+    display: flex; flex-direction: column; gap: 18px;
+    font-size: 16px; color: var(--ink-60); line-height: 1.65;
+    max-width: 36ch;
+    padding-bottom: 12px;
+  }
+  .hero .meta p { margin: 0; }
+  .hero .meta .row {
+    display: flex; gap: 18px; align-items: center;
+    padding-top: 18px; border-top: 1px solid var(--cream-deep);
+  }
+  .hero .meta .dot { width: 8px; height: 8px; border-radius: 50%; background: #5BAA6E; box-shadow: 0 0 0 4px rgba(91,170,110,0.2); }
+
+  .hero-tag {
+    position: absolute; top: clamp(60px, 9vw, 120px); right: var(--pad-x);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag .line { width: 24px; height: 1px; background: var(--sage-deep); }
+
+  /* ── MARQUEE BAND ───────────────────────────────────────── */
+  .marquee {
+    background: var(--sage); color: var(--cream);
+    padding: 18px 0; overflow: hidden;
+    border-top: 1px solid color-mix(in oklab, var(--sage) 70%, var(--ink));
+    border-bottom: 1px solid color-mix(in oklab, var(--sage) 70%, var(--ink));
+  }
+  .marquee-track {
+    display: flex; gap: 60px; white-space: nowrap;
+    animation: marquee 38s linear infinite;
+    font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 400; letter-spacing: -0.01em;
+  }
+  .marquee-track span { display: inline-flex; align-items: center; gap: 60px; }
+  .marquee-track i { font-style: normal; opacity: 0.5; font-weight: 300; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── HI/LO SPLIT ───────────────────────────────────────── */
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(420px, 60vw, 640px); }
+  .split > div {
+    padding: clamp(36px, 5vw, 72px) var(--pad-x);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .split .hi { background: var(--paper); border-right: 1px solid var(--cream-deep); }
+  .split .lo { background: var(--ink); color: var(--cream); }
+  .split-image { position: absolute; right: -8%; top: 6%; width: 52%; aspect-ratio: 3/4; background-size: cover; background-position: center; pointer-events: none; }
+  .split .hi .split-image { background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'); opacity: 0.85; }
+  .split .lo .split-image { background-image: url('https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=80'); opacity: 0.55; }
+  .split > div > *:not(.split-image) { position: relative; z-index: 1; }
+
+  /* GALLERY */
+  .gallery { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 4px; padding: 4px; background: var(--cream); }
+  .gallery .g { aspect-ratio: 4/5; background-size: cover; background-position: center; }
+  .gallery .g1 { background-image: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80'); }
+  .gallery .g2 { background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=900&q=80'); }
+  .gallery .g3 { background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'); }
+  .gallery .g4 { background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80'); }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .split .label {
+    font-family: 'Archivo', sans-serif; font-size: clamp(96px, 12vw, 200px);
+    font-weight: 500; letter-spacing: -0.05em; line-height: 0.85;
+  }
+  .split .lo .label { color: var(--cream); }
+  .split .desc { font-size: 17px; line-height: 1.6; max-width: 38ch; margin: 0; }
+  .split .lo .desc { color: rgba(241,236,224,0.75); }
+  .split .lot {
+    margin-top: 32px; display: flex; flex-direction: column; gap: 8px;
+    padding-top: 18px; border-top: 1px solid var(--cream-deep);
+  }
+  .split .lo .lot { border-top-color: rgba(241,236,224,0.15); }
+  .split .lot strong { font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
+  .split .lot .notes { font-size: 13px; color: var(--ink-60); }
+  .split .lo .lot .notes { color: rgba(241,236,224,0.55); }
+
+  /* ── MENU ───────────────────────────────────────────────── */
+  section.menu {
+    padding: clamp(60px, 8vw, 120px) var(--pad-x);
+    background: var(--cream);
+  }
+  .menu-head {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--ink); margin-bottom: 40px;
+    align-items: end;
+  }
+  .menu-head h2 {
+    font-family: 'Archivo', sans-serif; font-size: clamp(40px, 6vw, 80px);
+    font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; margin: 0;
+  }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .menu-col h3 {
+    font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 500;
+    letter-spacing: -0.02em; margin: 0 0 6px 0;
+  }
+  .menu-col .sub { color: var(--sage-deep); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 18px; }
+  .menu-col ul { list-style: none; padding: 0; margin: 0; }
+  .menu-col li {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-bottom: 1px dashed var(--cream-deep);
+    font-size: 15px;
+  }
+  .menu-col li .price { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-60); letter-spacing: 0.02em; }
+
+  /* ── NOW POURING ────────────────────────────────────────── */
+  section.now {
+    padding: clamp(60px, 8vw, 120px) var(--pad-x);
+    background: var(--sage); color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .now h2 {
+    font-family: 'Archivo', sans-serif; font-size: clamp(40px, 6vw, 76px);
+    font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; margin: 0;
+  }
+  .now h2 em { font-style: italic; font-weight: 400; opacity: 0.85; }
+  .now .lots { display: flex; flex-direction: column; gap: 24px; }
+  .now .lot-card {
+    background: color-mix(in oklab, var(--sage) 80%, var(--ink));
+    padding: 24px; display: grid; grid-template-columns: 50px 1fr auto; gap: 20px;
+    align-items: center;
+    border: 1px solid rgba(241,236,224,0.18);
+  }
+  .now .lot-card .id {
+    font-family: 'Archivo', sans-serif; font-size: 36px; font-weight: 500; letter-spacing: -0.03em;
+  }
+  .now .lot-card .info { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(241,236,224,0.6); margin-bottom: 4px; }
+  .now .lot-card .name { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .now .lot-card .price { font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+
+  /* ── VISIT ──────────────────────────────────────────────── */
+  section.visit {
+    padding: clamp(60px, 8vw, 120px) var(--pad-x);
+    background: var(--paper);
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 5vw, 80px);
+  }
+  .visit h2 {
+    font-family: 'Archivo', sans-serif; font-size: clamp(40px, 6vw, 76px);
+    font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; margin: 0 0 24px;
+  }
+  .visit p.lede { font-size: 18px; line-height: 1.55; color: var(--ink-60); max-width: 42ch; }
+  .visit .map {
+    background: var(--cream-deep);
+    aspect-ratio: 1/1;
+    position: relative; overflow: hidden;
+  }
+  .visit .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.35) contrast(0.95); display: block; }
+  .visit .map .map-link {
+    position: absolute; bottom: 14px; left: 14px;
+    background: var(--paper); padding: 10px 14px;
+    font-family: 'Archivo', sans-serif; font-size: 13px; font-weight: 500;
+    color: var(--ink); text-decoration: none;
+    box-shadow: 0 4px 18px rgba(31,31,29,0.18);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s;
+  }
+  .visit .map .map-link:hover { background: var(--sage); color: var(--paper); }
+  .visit .map .map-link .arr { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sage-deep); }
+  .visit .map .map-link:hover .arr { color: var(--paper); }
+    box-shadow: 0 0 0 6px rgba(31,31,29,0.15), 0 0 0 14px rgba(31,31,29,0.06);
+  }
+  .visit .map .pin::after {
+    content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+    border: 8px solid transparent; border-top-color: var(--ink); border-bottom: 0;
+  }
+  .visit .map .label {
+    position: absolute; top: calc(50% + 24px); left: 50%; transform: translateX(-50%);
+    background: var(--paper); padding: 8px 14px; font-family: 'Archivo', sans-serif; font-size: 13px;
+    font-weight: 500; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-top: 20px; }
+  .info-grid div h4 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-deep); margin: 0 0 8px; font-weight: 500; }
+  .info-grid div p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .info-grid .mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    background: var(--ink); color: var(--cream);
+    padding: clamp(48px, 6vw, 80px) var(--pad-x) 28px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+    padding-bottom: 36px; border-bottom: 1px solid rgba(241,236,224,0.15);
+  }
+  .footer-simple { grid-template-columns: 1.4fr 1fr; align-items: end; }
+  .menu-soon { text-align: center; padding: 40px 0 20px; border-top: 1px solid var(--cream-deep); border-bottom: 1px solid var(--cream-deep); }
+  .footer-meta { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgba(241,236,224,0.75); letter-spacing: 0.02em; }
+  .footer-top h5 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 14px; color: rgba(241,236,224,0.55); font-weight: 500; }
+  .footer-top a { display: block; font-size: 14px; padding: 4px 0; color: rgba(241,236,224,0.85); transition: color .2s; }
+  .footer-top a:hover { color: var(--sage-soft); }
+  .footer-big .wordmark { font-size: 56px; }
+  .footer-big p { color: rgba(241,236,224,0.6); font-size: 14px; line-height: 1.6; max-width: 36ch; margin: 24px 0 0; }
+  .footer-bot { display: flex; justify-content: space-between; padding-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(241,236,224,0.4); letter-spacing: 0.04em; }
+
+  /* ── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 760px) {
+    nav.nav .links { display: none; }
+    nav.nav .order { display: none; }
+    .menu-toggle { display: block; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { grid-row: auto; grid-column: 1; aspect-ratio: 4/3; }
+    .hero-tag { position: static; margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(64px, 18vw, 110px); }
+    .hero .meta { padding-bottom: 0; }
+    .marquee-track { font-size: 18px; gap: 40px; }
+    .marquee-track span { gap: 40px; }
+    .split { grid-template-columns: 1fr; }
+    .split .hi { border-right: none; border-bottom: 1px solid var(--cream-deep); }
+    .menu-head { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; gap: 36px; }
+    section.now { grid-template-columns: 1fr; }
+    section.visit { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-big { grid-column: 1 / -1; }
+    .footer-bot { flex-direction: column; gap: 6px; }
+  }
+
+  /* ── REVEAL ON SCROLL ──────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="wordmark">HI<span class="slash">/</span>LO</a>
+  <div class="links">
+    <a href="#hilo">about</a>
+    <a href="#menu">menu</a>
+    <a href="#visit">visit</a>
+  </div>
+  <span class="order" style="pointer-events:none;opacity:0.55">opening soon</span>
+  <button class="menu-toggle" aria-label="menu"><span></span><span></span></button>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-tag">
+    <span class="line"></span>
+    <span class="tag">est. 2025 · chennai</span>
+  </div>
+  <h1 class="reveal">Slow<br />mornings,<br /><em>sharper</em><br />afternoons.</h1>
+  <div class="meta reveal">
+    <p>Two ways to drink your morning. A bright filter that changes weekly, and a dark espresso pulled the same way every morning. The high and the low — nothing in the middle.</p>
+    <div class="row">
+      <span class="dot"></span>
+      <span class="mono" style="font-size:12px;color:var(--ink-60)">opening soon · 9am — 9pm</span>
+    </div>
+  </div>
+  <div class="hero-image reveal" aria-hidden="true">
+    <span class="caption">pour-over · 04:32</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>slow coffee <i>/</i> single origin <i>/</i> baked daily <i>/</i> besant nagar <i>/</i> est. 2025 <i>/</i> two ways to pour <i>/</i></span>
+    <span>slow coffee <i>/</i> single origin <i>/</i> baked daily <i>/</i> besant nagar <i>/</i> est. 2025 <i>/</i> two ways to pour <i>/</i></span>
+  </div>
+</div>
+
+<section class="split" id="hilo">
+  <div class="hi">
+    <div class="split-image"></div>
+    <div>
+      <div class="tag" style="margin-bottom:8px">side a</div>
+      <div class="label">HI</div>
+    </div>
+    <div>
+      <p class="desc">A rotating bright filter. Stone-fruit, jasmine, the kind of cup that wakes you up gently. Brewed pour-over or batch — your call.</p>
+      <div class="lot">
+        <span class="tag">this week</span>
+        <strong>Ethiopia · Guji</strong>
+        <span class="notes">stone fruit · jasmine · brown sugar</span>
+      </div>
+    </div>
+  </div>
+  <div class="lo">
+    <div class="split-image"></div>
+    <div>
+      <div class="tag" style="margin-bottom:8px;color:var(--sage-soft)">side b</div>
+      <div class="label">LO</div>
+    </div>
+    <div>
+      <p class="desc">A dark espresso pulled the same way every morning. Cocoa, walnut, molasses. The reliable end of the day.</p>
+      <div class="lot">
+        <span class="tag" style="color:var(--sage-soft)">house pull</span>
+        <strong>Brazil · Cerrado</strong>
+        <span class="notes">dark cocoa · walnut · molasses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <h2 class="reveal">The menu, plainly.</h2>
+    <p class="reveal" style="margin:0;color:var(--ink-60);font-size:17px;line-height:1.6;max-width:46ch;justify-self:end">A short list — two beans, a few drinks, things baked next door each morning. The full menu is being finalised; we'll post it here ahead of opening.</p>
+  </div>
+  <div class="menu-soon reveal">
+    <span class="mono" style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--ink-60)">— in the works</span>
+    <h3 style="font-family:'Archivo',sans-serif;font-weight:300;font-size:clamp(48px,7vw,84px);letter-spacing:-0.03em;line-height:1;margin:18px 0 22px;color:var(--ink)">opening <em style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--sage-deep)">soon.</em></h3>
+    <p style="max-width:46ch;color:var(--ink-60);font-size:17px;line-height:1.6;margin:0 auto">The full menu is being finalised — espresso program, filter format, and the kitchen list will land here shortly. Two beans, a few drinks, things baked next door each morning. Come back in a moment.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <span class="tag">find us</span>
+    <h2 style="margin-top:16px">#9, 22nd Cross,<br />Besant Nagar.</h2>
+    <p class="lede">A small room with a long counter, a Marzocco, and a record player. Open every day, 9 in the morning to 9 at night.</p>
+    <div class="info-grid">
+      <div>
+        <h4>address</h4>
+        <p>#9, 22nd Cross Street<br />Besant Nagar, Chennai 600090</p>
+      </div>
+      <div>
+        <h4>hours</h4>
+        <p class="mono">everyday<br />9.00 am — 9.00 pm</p>
+      </div>
+      <div>
+        <h4>contact</h4>
+        <p class="mono">contact@hilo.cafe<br />+91 87907 82334</p>
+      </div>
+      <div>
+        <h4>follow</h4>
+        <p class="mono">@hilo.cafe</p>
+      </div>
+    </div>
+  </div>
+  <div class="map">
+    <iframe src="https://www.google.com/maps?q=9+22nd+Cross+Street+Besant+Nagar+Chennai+600090&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="hi/lo · #9, 22nd Cross, Besant Nagar"></iframe>
+    <a class="map-link" href="https://maps.app.goo.gl/6y9hmPLQdGVqwLGK9" target="_blank" rel="noopener">HI/LO · #9, 22nd Cross <span class="arr">↗</span></a>
+  </div>
+</section>
+
+<section class="gallery" aria-hidden="true">
+  <div class="g g1"></div>
+  <div class="g g2"></div>
+  <div class="g g3"></div>
+  <div class="g g4"></div>
+</section>
+
+<footer>
+  <div class="footer-top footer-simple">
+    <div class="footer-big">
+      <span class="wordmark">HI<span class="slash">/</span>LO</span>
+      <p>Slow coffee, served plainly. Besant Nagar, Chennai.<br />Opening soon — everyday, 9am to 9pm.</p>
+    </div>
+    <div class="footer-meta mono">
+      <span>#9, 22nd Cross Street</span>
+      <span>Besant Nagar, Chennai 600090</span>
+      <span>contact@hilo.cafe</span>
+      <span>@hilo.cafe</span>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2026 HI/LO COFFEE</span>
+    <span>CHENNAI · IN</span>
+    <span>EST. 2025</span>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    const t = document.querySelector(id);
+    if (!t) return;
+    e.preventDefault();
+    const y = t.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }));
+</script>
+
+</body>
+</html>
